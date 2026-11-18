@@ -18,8 +18,9 @@ class AttendanceController extends Controller
         ]);
 
         // Loop setiap mahasiswa yang dikirim dari form absensi
-        foreach ($request->status as $studentId => $statusValue) {
-            $keteranganValue = $request->keterangan[$studentId] ?? null;
+        foreach ($request->input('status', []) as $studentId => $statusValue) {
+            $keteranganValues = $request->input('keterangan', []);
+            $keteranganValue = $keteranganValues[$studentId] ?? null;
 
             Attendance::updateOrCreate(
                 [

@@ -5,6 +5,13 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property int $id
+ * @property int $meeting_id
+ * @property int $student_id
+ * @property string $status
+ * @property string|null $keterangan
+ */
 class Attendance extends Model
 {
     protected $fillable = [

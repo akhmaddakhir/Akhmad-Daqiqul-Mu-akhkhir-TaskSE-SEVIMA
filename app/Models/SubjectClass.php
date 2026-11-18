@@ -5,6 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property int $id
+ * @property string $nama_mata_kuliah
+ * @property string $nama_kelas
+ * @property string $dosen
+ */
 class SubjectClass extends Model
 {
     protected $table = 'subject';

@@ -22,9 +22,9 @@ class MeetingController extends Controller
         // Simpan pertemuan baru ke database
         $meeting = Meeting::create([
             'subject_id' => $subject->id,
-            'pertemuan_ke' => $request->pertemuan_ke,
-            'topik' => $request->topik,
-            'tanggal' => $request->tanggal,
+            'pertemuan_ke' => $request->input('pertemuan_ke'),
+            'topik' => $request->input('topik'),
+            'tanggal' => $request->input('tanggal'),
         ]);
 
         return redirect()

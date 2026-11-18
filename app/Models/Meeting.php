@@ -6,6 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property int $id
+ * @property int $subject_id
+ * @property int $pertemuan_ke
+ * @property string $topik
+ * @property string $tanggal
+ */
 class Meeting extends Model
 {
     protected $fillable = [
@@ -17,7 +24,7 @@ class Meeting extends Model
 
     public function subject(): BelongsTo
     {
-        return $this->belongsTo('App\\Models\\Subject', 'subject_id');
+        return $this->belongsTo(SubjectClass::class, 'subject_id');
     }
 
     public function attendances(): HasMany
