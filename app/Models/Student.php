@@ -20,7 +20,7 @@ class Student extends Model
 
     public function subject(): BelongsTo
     {
-        return $this->belongsTo('App\\Models\\Subject', 'subject_id');
+        return $this->belongsTo(SubjectClass::class, 'subject_id');
     }
 
     public function attendances(): HasMany
